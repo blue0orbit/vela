@@ -1,5 +1,11 @@
 # BlueOrbit Vela
 
+> **The full source code is coming.** Today this repository holds Vela's releases (the downloads), its documentation
+> and its licence. The complete source code will be published here once it has been cleaned up for public release.
+> Follow [@blue0orbit on X](https://x.com/blue0orbit) to know when.
+
+![BlueOrbit Vela's dashboard: Qwen4-35B-A3B answering at 148.9 tokens a second on one RTX 4090 laptop](docs/img/dashboard.png)
+
 BlueOrbit Vela runs large AI language models on your own Windows PC. One PC is enough, and several of your PCs can work
 together: each runs its own model, or a copy of one.
 
