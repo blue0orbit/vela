@@ -1,0 +1,177 @@
+BLUEORBIT VELA PRIVACY NOTICE
+=============================
+
+Version 1.2, 22 December 2026
+
+This notice explains what BlueOrbit Vela ("Vela") does with information: what it processes, where it keeps it, what leaves your PC and why, and how you delete it. It is written with the EU General Data Protection Regulation (GDPR) in mind.
+
+1. In short
+-----------
+
+- Vela runs on your own PCs. Your prompts, chats, pictures and the models' answers stay on your PCs.
+- Vela sends nothing to BlueOrbit. There is no telemetry, analytics, crash reporting, advertising, tracking, account or "phone home" of any kind. Once a day Vela asks GitHub whether a newer version of Vela is published, sending nothing about you beyond what any web request carries; you can turn that off (section 4.5). If you want, you can share a model run's result with BlueOrbit yourself: Vela shows you the exact text, and only you can send it (section 4.6).
+- Apart from that daily check, Vela uses the internet only for what a model you choose needs: the model's files from Hugging Face, and the components that model needs on this PC (an engine or a runtime it does not have yet) from their official sources, such as NVIDIA, GitHub and python.org (section 4.1). With an offline package, it downloads no components at all.
+- So that your PCs can find each other, Vela announces your PC with a random-looking identifier, on the cable between your PCs, on your network while you pair a PC, and on the networks your paired PCs are on. The announcement never says your PC's hardware, and says its name only before it is paired. PCs you pair exchange hardware, status and network details with each other over an encrypted channel.
+- When a model runs on your other PC, your conversation travels between your PCs. Over the cable that connects them it goes directly between your own PCs. Over a network (Wi-Fi or a wired network), conversations and model copies between your paired PCs are encrypted, unless the other PC runs an older version of Vela (Vela tells you so).
+- You can delete everything Vela keeps (section 7).
+
+2. Who is responsible
+---------------------
+
+BlueOrbit publishes Vela. Contact: blue0orbit@gmail.com.
+
+Vela sends no personal data to BlueOrbit, so BlueOrbit does not collect, see or hold the information Vela processes on your PCs: that information stays under your control. BlueOrbit is responsible (the "controller") only for information you send to BlueOrbit yourself, for example in an email (section 9).
+
+3. What Vela processes on your PCs
+----------------------------------
+
+- Your conversations. Prompts, system prompts, pictures you attach, the models' answers and the chat settings. The models run on your PCs and read them there. The dashboard keeps your chats in your web browser's own storage ("local storage") on the PC where you open it, with small thumbnails of pictures, never the full pictures. Vela's own server passes requests on to the models without keeping their text: it keeps only counts and times (for example how many tokens an answer had and how fast it came). Requests that other apps send to Vela's local address are handled the same way.
+- Saved long conversations, only if you turn them on. "Remember long conversations" is off by default and is set per model in that model's settings. While it is on, the model's engine saves long conversations on that PC (the conversation's text, as the model's tokens, and the model's working memory of it) in the conversations folder inside Vela's data folder, so that a long prompt sent again is answered quickly, also after a restart. It uses at most the disk space you set for it (12 GB by default); when that is full, the oldest saved conversations are deleted first. They never leave that PC. It is the main case in which the text of a conversation is kept on disk after it was answered; the next item lists the others.
+- Other files that can hold parts of a conversation, on that PC only. A chat set aside while another one runs may be kept on disk until it continues ("parked"); if an engine crashes, Windows may write a crash file of it, which can hold parts of a conversation (Vela keeps only the newest per model); Vela keeps running totals of tokens per app (by the API key's name) and a log of which request settings apps used (not the text). A support bundle is made only when you choose "Save a support bundle", and it is sent nowhere.
+- Your PCs' details. Each PC's Windows name (or a name you give it in Vela), its hardware (processor, memory, graphics cards and their driver version, drives and their free space, network adapters with their names and IP addresses), the Windows version and the Vela version. From the PC's firmware, Vela reads each memory module's size, slot, type and speeds, to know how the memory is laid out; it never reads a module's maker, serial number, part number or asset tag.
+- Measurements. While a model runs: speeds, and the use and temperature of the graphics card, processor, memory, drives and network, for the Monitor screen.
+- Keys and pairing. Each PC's own identity key, the paired PCs' public keys, names and pairing dates, the API keys you create, and a sign-in cookie for the dashboard. The second PC also keeps the address ranges of the networks its main PC is on (for example 192.168.1.0/24), so that it announces itself only there.
+- Settings and records. Your choices in Setup and in Settings, the last placement used for each model, per-PC tuning records (each with the PCs' hardware details, driver versions and measured speeds), and a record of each model licence you accepted (which model, which licence, when).
+- The calibration results file. One file per PC (results.json in the calibrated folder of Vela's data folder) with what Vela measured to tune itself: each PC by its role (main PC, second PC), never by name, with its processor, memory modules and their layout, graphics cards and driver versions, the measured memory speed, the cable's speed, and the models' measured speeds. It holds no PC or user names, folders, network addresses, serial or part numbers, keys, prompts or answers, so it is safe to show to someone helping you; Vela sends it nowhere.
+- Logs. Vela's own log (what it did and when, with PC names, network addresses and errors; never keys, pairing codes, or the text of prompts or answers), a metrics log for each model run (figures only, never prompt text), and logs of the model-preparation steps. Each engine (the program that runs a model) also has a log of what it prints. Vela does not check every engine's output; if you want to be sure that no part of a conversation stays on disk, delete the logs folder (section 7). Vela deletes all of these logs after 14 days (section 6). Setup's own log may name the Windows account it installed for.
+
+Vela keeps these files in its data folder: %LOCALAPPDATA%\BlueOrbit for an install "for me only", or %ProgramData%\BlueOrbit for an install "for all users". Downloaded models go in the models folder inside it, and saved long conversations (when you turn them on) in the conversations folder inside it. The components Vela downloads (section 4.1) are programs, not information about you; Settings > Components shows each one with its size and where it came from. Chats and dashboard preferences are in your browser, as above.
+
+4. What leaves your PC, and why
+-------------------------------
+
+4.1 Downloads (the internet, only when a model you choose needs them)
+
+Models. When you press "Accept the licence and download" for a model, Vela downloads that model's files from Hugging Face (huggingface.co), which may send the download on to its own content delivery servers. Vela sends what any download sends: the address of each file, a program name ("blueorbit-models" and its version), a note of where to resume an interrupted download, and, as with every internet connection, your IP address. It sends no account, cookie or token, and nothing about you or your chats. Hugging Face handles these connections under its own privacy policy, and its servers may be outside the European Economic Area. Vela checks every file against the fingerprint (SHA-256) Hugging Face published for it.
+
+Preparing Qwen4-35B-A3B for Strata also downloads its draft layer (about 1.7 GB) from the same Hugging Face repository at a fixed revision, with Strata's own tool (program name "strata-mtp-fetch"); each part is checked against a fingerprint written into Vela. It sends the same as any model download.
+
+The record of your licence acceptance stays on your PC. When you open a model's page or licence link from Vela, your browser opens that website, and that website's own privacy policy applies.
+
+Components. Setup installs the Vela app only. The parts a model needs to run on your PC (an engine, a runtime, Python and its packages) are "components". Vela downloads a component only when a model you choose to get or start needs it on this PC and it is not there yet; Vela first shows how many megabytes it needs. Setup itself downloads nothing. Each component comes from the official source of the project that makes it, and these are all the places Vela downloads components from:
+
+- NVIDIA (developer.download.nvidia.com): the CUDA 13 runtime libraries (CUDA 13.3.1: cuBLAS 13.6.0.2 and the CUDA runtime 13.3.29), only on a PC that runs Vela's own engines on an NVIDIA graphics card.
+- GitHub (github.com, and the addresses GitHub sends its downloads from: objects.githubusercontent.com, release-assets.githubusercontent.com and codeload.github.com): the official Windows builds of llama.cpp (release b13559, for CUDA 12 or for Vulkan), only on a PC that runs a model with llama.cpp; and the official Strata releases v0.2.23 (its engine 0.1.70, strata-inkling 0.1.71 and its source archive) and v0.2.29 (strata-q4-lite 0.1.77 and its source archive), only on a PC whose model uses them.
+- Python Software Foundation (www.python.org): Python 3.13.15 for Windows (the embeddable package), only on a PC whose model's server runs on Python.
+- Python Package Index (files.pythonhosted.org): 20 Python packages at fixed versions (numpy, pillow, regex, PyYAML, psutil, jinja2, markupsafe, requests, urllib3, certifi, idna, charset-normalizer, colorama, tqdm, attrs, jsonschema, jsonschema-specifications, referencing, rpds-py and truststore), with that Python. Vela unpacks them itself; no other installer runs.
+- GitHub, BlueOrbit's own components release (github.com/blue0orbit/vela, and the download addresses above): BlueOrbit's own components (Vela's own engine builds, their server files and settings, and Microsoft's Visual C++ runtime files for a PC that has none), only on a PC whose model needs them.
+- Your update source: BlueOrbit's own components can also come from the update source you set in Settings (a folder, or an address on your private network), as updates do (section 4.5), not from the internet.
+
+Each of these hosts receives an ordinary download request: the address of the file, Vela's program name and version ("BlueOrbitVela/" and the version), a note of where to resume an interrupted download, and, as with every internet connection, your IP address. Vela sends no account, cookie, token or identifier, and nothing about you, your PC or your chats. Each host handles these connections under its own privacy policy, and its servers may be outside the European Economic Area. Vela checks every file against the fingerprint (SHA-256) written into Vela for it before it uses the file, and uses no file that differs.
+
+Without these downloads. An offline package (a folder named BlueOrbitVela-components and the version) holds the same components. With it beside Setup, or given to Vela, Vela installs the components from the folder and downloads none of them. A PC that already has Vela's engines in their own folders uses those and downloads none.
+
+4.2 Finding your other PC (your local network)
+
+So that your PCs can find each other, a PC sends a small, unencrypted announcement every 2 seconds. It holds a random-looking identifier (which stays the same), a port number and a name. It never holds your PC's hardware. The name is your PC's own name (its Windows name, or the one you gave it in Vela) only before the PC is paired or while its pairing code is shown; once it is paired, the name is "Vela PC" and the first four characters of the identifier.
+
+The announcement goes only where it is needed:
+
+- on the cable between your PCs (a Thunderbolt or USB4 network cable, or the address range you set for it);
+- on every network the PC is connected to while its pairing code is shown, so that the PC you pair it with can find it wherever you pair them;
+- from your second PC (and any further PC), on the networks its main PC is on, as the main PC told it over their encrypted channel. If another network uses the same address range (many home routers use the same ones), the announcement goes there too, but only with the identifier and "Vela PC".
+
+Your main PC announces itself only on the cable, and on its networks only while its own pairing code is shown. Any device on a network that receives an announcement can see it. Routers do not pass these announcements on to the internet.
+
+A PC that is not paired with another PC and is not being paired listens only on itself (127.0.0.1): nothing on your networks can reach it. It starts listening on your networks when you pair it, and from then on Windows may ask you once whether BlueOrbit Vela may use your network.
+
+4.3 Between your paired PCs (your local network or cable)
+
+You pair two PCs with a six-digit code. After that, they talk over an encrypted channel that only your paired PCs can open. Over it they exchange: their names, Vela versions and hardware details (including network adapter names and IP addresses), status and measurements once a second while they are connected, the list of models on each PC, instructions to start and stop models, and secrets made for each model run.
+
+Model files that you copy from one PC to the other, and the cable speed test, use a separate connection opened with a one-time ticket; each copied file is checked against its fingerprint.
+
+When a model runs on the other PC (on its own there, or as one of two copies), your conversation (prompts, pictures and answers) travels between the PCs:
+
+- over the cable between your PCs, it goes directly from one of your own PCs to the other, as do model copies and the cable speed test; Vela does not encrypt them there;
+- over a network (your Wi-Fi or a wired network, for example a further PC that joins without a cable), your conversations and model copies travel inside an encrypted connection between the two PCs, opened with the same keys as their encrypted channel, so someone who can read that network's traffic cannot read them. They can still see that your PCs talk to each other, and roughly how much. The speed test's data (random bytes) is not encrypted;
+- if the other PC runs an older version of Vela that cannot do this, conversations with models on it and model copies to it go over the network unencrypted, as in earlier versions, and Vela says so on its cable screen ("Over Wi-Fi, chats with models on <PC> are not encrypted yet. Update BlueOrbit Vela on <PC> to encrypt them."). Update Vela on that PC, or use the cable or a network you trust.
+
+When a model is split across two PCs, the engines exchange the model's working data for your conversation (such as its tokens and internal states) over the cable; Vela does not encrypt this either.
+
+4.4 Other apps and devices you allow
+
+Vela's address for other apps listens only on your own PC (127.0.0.1) unless you turn on "Share on your network" in Settings. Then devices on your local network can use the models too, with an API key you create; that traffic is plain HTTP, not encrypted, so use it only on a network you trust. Apps you connect to Vela receive the models' answers and handle them under their own terms.
+
+Once two PCs are paired, the main PC's dashboard also answers your paired PCs on the cable address, and a model that runs on your second PC listens on that PC's network address (cable or local network), with a key.
+
+4.5 Updates and installs
+
+Checking for a new version. BlueOrbit publishes Vela's releases on GitHub (github.com/blue0orbit/vela). Vela asks GitHub once a day, at a random minute while Vela runs, whether a newer version of Vela is published. It sends one request to GitHub (api.github.com). Only when a newer version is there does it also download that version's signed description (two small files) from github.com, which GitHub may send from objects.githubusercontent.com or release-assets.githubusercontent.com. Each request carries Vela's program name and version ("BlueOrbitVela/" and the version) and, as with every internet connection, your IP address, which GitHub sees. Vela sends nothing else: no account, cookie, token or identifier, and nothing about you, your PC or your chats. GitHub handles these connections under its own privacy policy, and its servers may be outside the European Economic Area. A newer version is shown in Settings > Updates and in the bar at the bottom of the dashboard. Vela installs it only when you choose "Update now": it then downloads that version's Setup from the same GitHub addresses, in the same way, and checks it against BlueOrbit's release signing key before it runs it. Vela's command line ("blueorbit update", "blueorbit install --github") makes the same requests to the same GitHub addresses, in the same way, and only when you run it. To turn the daily check off, switch off "Check for updates" in Settings > Updates: Vela then never asks GitHub by itself ("Check now" there still asks once, when you press it).
+
+Vela also installs a new version from a folder you choose or from an address on your private network (the update source in Settings), only when you start it; it fetches nothing from the internet for that. BlueOrbit's own components (section 4.1) come from the same place.
+
+If you install Vela with the install command (INSTALL-COMMAND.txt), you run that command yourself in Windows PowerShell: it downloads Setup from the address written in the command, an ordinary download as in section 4.1, and checks it against the fingerprint (SHA-256) written in the command before it runs it. Vela is not running then and sends nothing.
+
+4.6 A test result you choose to share
+
+After a model has run, the Models screen and the Monitor offer "Share this result". It opens a panel with the exact text that would be shared. Vela sends nothing itself: the text leaves your PC only if you copy it and send it yourself, or open the prefilled report on GitHub and submit it there. The panel shows all of it: the preset and the model that ran (its name and quantization), the fingerprints (SHA-256) of the model's file and of the engine, the kind of PC and, for each PC of the run, the Windows version, the processor model with its cores and threads, the memory size and type, and each graphics card with its graphics memory, driver version, compute capability, PCIe link and whether it is external or drives a display; whether the run worked, with one sentence about it and Vela's own error and notes about the run if there are any; the speeds (answers, prompt reading, the time to the first answer, the warm-up); what Vela's Monitor measured during the run (the graphics cards' temperatures, power, clocks and least free graphics memory, the least free RAM, paging and the processor's load); the settings that change how fast models run (such as "Leave free on the display card"); the date and time of the report; and Vela's version. It holds no chat text, no PC or user name, no folder, no network or e-mail address, no key and no identifier that tells your PC apart: Vela takes these out of every sentence before the panel shows it, and copies each figure by name, never a whole record. Vela does not remember whether you shared it.
+
+The panel's "Save the logs" makes the support bundle (section 3) on your PC: one zip file in your Downloads folder with the end of Vela's and the engines' logs, this PC's hardware and what the Monitor measured in the last 15 minutes, with PC and user names, folders, network and e-mail addresses, identifiers and keys taken out. It is sent nowhere: you decide whether to attach it to your email or to your report on GitHub, after you have looked through it.
+
+You send it yourself: as an email to BlueOrbit's contact address (section 13) from your own email account, or, where BlueOrbit's GitHub page (github.com/blue0orbit/vela) takes reports, as a public report (an "issue") that you open on GitHub with your own GitHub account; anyone can read it there, and any file you attach to it, and GitHub handles it under its own privacy policy. BlueOrbit uses these reports to mark which presets work on which kind of PC and to make Vela faster and more reliable on such PCs: a report BlueOrbit has checked becomes a line in the list of tested presets that comes with later Vela releases, without your email address or your GitHub name. An email you send is otherwise handled as in section 9.
+
+4.7 Nothing else
+
+Vela sends nothing else anywhere: no telemetry, analytics, crash reports, usage statistics, advertising or tracking. The dashboard loads nothing from the internet (its pages, fonts and icons come from Vela itself), and the model-preparation tools run with their internet downloads turned off, except the one step in section 4.1 (Qwen4's draft layer). When a request carries a picture as a web link instead of the picture itself, Vela refuses it, so the engines do not fetch pictures from the internet.
+
+Settings > About links to the engines' project pages on GitHub (github.com/mw00/project-maya and github.com/Niko1221/Strata) and to BlueOrbit's page on X (x.com/blue0orbit). As with a model's page (section 4.1), such a link opens in your browser only when you click it. Vela sends nothing when you do, and that website's own privacy policy applies.
+
+The engines (the programs that run the models) come from other open-source projects. Vela starts them on your PCs and gives them only your requests. This notice describes what Vela itself does; BlueOrbit has not yet reviewed every engine's own code for network use.
+
+5. Why
+------
+
+Vela processes this information only to do what you ask it to: run models on your PCs, show you their status, connect your PCs, download the models you choose and the components they need, and, unless you turn it off, check once a day whether a newer version of Vela is published (section 4.5). Because BlueOrbit does not receive it, BlueOrbit has no legal basis to state for it. For information you send BlueOrbit yourself, see section 9.
+
+6. How long it is kept
+----------------------
+
+Everything in section 3 stays on your PCs until you delete it, except the logs: Vela deletes its logs (its own log, the metrics logs, the engines' logs and the model-preparation logs) once they are 14 days old, and starts a log file anew when it reaches 16 MB, so no log grows without end. You can choose from 1 to 90 days in Settings ("Keep logs for"); each PC uses its own setting. Chats stay in your browser until you delete them (section 7). Models stay until you delete them. Saved long conversations stay until you clear them, until the disk space you set for them is full (the oldest go first), or until you uninstall Vela and delete its data folder.
+
+7. How to delete it
+-------------------
+
+- One chat: the bin button beside it in Chat. All chats: Settings > This browser > Delete all chats (it asks first). Chats and dashboard preferences together: clear the stored site data for the dashboard's address (http://127.0.0.1 with Vela's port) in your browser's settings. Uninstalling Vela does not remove what your browser keeps, so delete your chats before you uninstall. If you install Vela again with a new data folder, it deletes the chats it finds from the earlier install the first time you open it.
+- Logs: delete the logs folder in Vela's data folder.
+- Saved long conversations, and the long chats a running engine parks on disk: Settings > Storage, then Clear for one model or Clear all (it asks first; a model that is running is stopped first). Parked chats are deleted by themselves within minutes after the model stops. Turning "Remember long conversations" off in a model's settings stops new ones from being saved. You can also delete the conversations folder in Vela's data folder while Vela is stopped. They are deleted with the data folder when you uninstall Vela and answer Yes to "Also delete the BlueOrbit Vela data folder?".
+- A model: delete its folder in the models folder inside Vela's data folder. Model files Vela uses from their own folder (outside Vela's data folder) are never changed or deleted by Vela.
+- A component: Settings > Components > Remove (for a component no model on that PC needs). Uninstalling Vela removes every component it installed.
+- A paired PC: unpair it in the dashboard. Each PC keeps its own data folder, so delete on each PC.
+- Everything: uninstall Vela (Windows Settings > Apps) and answer Yes when it asks "Also delete the BlueOrbit Vela data folder?". No is the default, and a silent uninstall keeps the folder. You can also delete the data folder yourself (%LOCALAPPDATA%\BlueOrbit or %ProgramData%\BlueOrbit) while Vela is stopped.
+
+8. Security
+-----------
+
+- Each PC's keys and its list of paired PCs can be read only by the Windows account that runs Vela and by Windows itself (an administrator can still take them over, as Windows allows). The keys are also sealed with Windows' data protection, using this PC's key, so a copy of Vela's data folder holds no key that works; a program running on this PC under that account, or as an administrator, can still open them. The list of paired PCs holds public keys only and is not sealed.
+- Pairing needs the six-digit code shown on the other PC, which works once and for a short time. Paired PCs talk over an encrypted, mutually authenticated channel. Over a network other than the cable, conversations with a model on the other PC and model copies to it each travel inside an encrypted, mutually authenticated connection of their own.
+- The dashboard and the address for other apps listen only on your own PC unless you choose otherwise (and, once paired, the dashboard also answers your paired PCs on the cable address, section 4.4). Signing in from the Start menu uses a one-time link. A PC that is not paired and not being paired listens only on itself.
+- Windows Defender, only at your click. Windows Defender checks every file as a program reads it, which makes a model's large files load slowly. So Vela offers to let Windows Defender skip its models folder: one question at your first model download or added model, and one Windows prompt when you click. That is the only change Vela makes to Windows Defender: an exclusion for that one folder, and for a folder you add for models or move the models to, each only after its own question ("Windows Defender won't scan files placed in this folder."). Windows Defender then does not scan the files placed in that folder; the rest of your PC stays protected as before, and Vela checks every file it downloads there against its SHA-256 itself. Vela never asks it to skip a whole drive, your user folder, Windows, Program Files, your Downloads or a temporary folder, its own program and engine folders, the rest of its data folder, or a network folder. Vela makes the change through Windows Defender's own settings interface and lists what it added in defender-exclusions.json in its data folder; Settings > Windows Defender turns it off, and the uninstaller removes exactly those folders. Nothing about it leaves your PC.
+- Not encrypted by Vela: the chats in your browser's storage, the logs, "Share on your network" traffic, a conversation or a model copy travelling to your other PC over the cable (directly between your own PCs), and over a network to a PC that runs an older version of Vela (Vela says so). Use Windows' drive encryption (BitLocker or device encryption) to protect what is stored.
+
+9. If you contact BlueOrbit
+---------------------------
+
+If you email BlueOrbit, BlueOrbit receives your email address and what you write. BlueOrbit uses them only to answer you and to keep a record of the conversation (for example a permission for commercial use), keeps them only as long as that needs, and does not sell or share them. A test result you send (section 4.6) is used only to mark which presets work on which kind of PC. The legal basis is BlueOrbit's legitimate interest in answering you, or the steps you ask for before an agreement (GDPR Article 6(1)(f) and (b)). BlueOrbit's email is hosted by Google (Gmail), which processes it for BlueOrbit and may do so outside the European Economic Area.
+
+10. Children
+------------
+
+Vela collects no information from anyone, children included. Vela is meant for adults; if you are under 18, use it only with the permission and supervision of a parent or guardian. Models can produce content that is not suitable for children.
+
+11. Your rights
+---------------
+
+Under the GDPR you have the right to access, correct and delete your personal data, to restrict or object to its use, to receive it in a portable form, and to withdraw any consent you gave. For the information Vela keeps on your PCs, you exercise these rights yourself: you can see and delete all of it (section 7). For information BlueOrbit holds about you (section 9), write to blue0orbit@gmail.com; BlueOrbit answers within one month.
+
+You can also complain to a data protection authority: in Ireland, the Data Protection Commission (www.dataprotection.ie), or the authority of the EU country where you live or work.
+
+12. Changes to this notice
+--------------------------
+
+A new version of this notice comes with a new Vela release, and Setup installs it with that release. The version and date at the top say which version you have. Version 1.1 says that Vela's keys are sealed with Windows' data protection, that BlueOrbit publishes Vela and its own components on GitHub, which Strata releases Vela downloads components from, the one download a preparation step makes (Qwen4's draft layer), the other files on your PC that can hold parts of a conversation, and what your paired PCs and "Share on your network" can reach. Version 1.2 says that Settings > About links to the engines' project pages and to BlueOrbit's page on X, and that opening one sends nothing from Vela (section 4.7).
+
+13. Contact
+-----------
+
+BlueOrbit, blue0orbit@gmail.com

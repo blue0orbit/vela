@@ -1,0 +1,217 @@
+BLUEORBIT VELA TERMS OF USE
+===========================
+
+Version 1.2, 22 December 2026
+
+These terms are an agreement between you and BlueOrbit, the publisher of BlueOrbit Vela ("Vela"). They apply to every copy and version of Vela you install or use. Please read them, and the Privacy Notice, before you install Vela. If you do not agree to them, do not install or use Vela.
+
+Contact: BlueOrbit, blue0orbit@gmail.com
+
+1. What Vela is
+---------------
+
+Vela is software for Windows PCs that runs large AI language models on your own computers. It can split one model across two PCs joined by a cable, download models you choose from their publishers, and offer the running models to other apps on your PC through a local address. Vela runs only on your PCs: there is no account, no cloud service and no online part run by BlueOrbit.
+
+2. How you accept these terms
+-----------------------------
+
+You accept these terms when you choose "I accept the agreement" in Setup, or when you install Vela without Setup's pages: a silent install, or the command blueorbit install --yes. Giving --yes means you accept these terms, just as choosing "I accept" in Setup does. If someone else, or an AI agent, installs Vela for you, they must show you these terms first and install it only after you agree. If you are under 18, a parent or guardian must agree to these terms for you (see section 7).
+
+3. Your licence
+---------------
+
+Vela is provided free of charge. You do not give BlueOrbit any personal data in exchange for it. Most people and small organisations never need to pay for it; larger organisations and hosted services need a commercial licence (below).
+
+BlueOrbit owns Vela and all rights in it, apart from the third-party parts described in section 5 and the models described in section 6. BlueOrbit licenses its own part of Vela to you under the BlueOrbit Vela License: the Business Source License 1.1 with BlueOrbit's Additional Use Grant. Its full text follows section 14 of these terms ("The BlueOrbit Vela License"); the same text is LICENSE.txt in Vela's install folder and the LICENSE file of Vela's releases repository on GitHub (https://github.com/blue0orbit/vela), where ENTERPRISE.md explains who needs a commercial licence and how to ask for one. In short:
+
+- Free for everyone, at any size: installing, evaluating, testing and benchmarking Vela.
+- Free for production use: by an individual for personal purposes (not for an employer, a client or a business); by an accredited academic institution or a non-profit research organisation for teaching or for research whose results it does not sell; and by an individual, a sole trader or an organisation, business use included, whose Total Finances are under USD 1,000,000.
+- Needs a commercial licence from BlueOrbit: production use by an organisation whose Total Finances are USD 1,000,000 or more, or production use for such an organisation (for example as its contractor, integrator or host); and offering Vela, or the models it runs, to other people as a hosted API or managed service, at any size. Using Vela inside your own product or service, whose users get your product's features and not access to Vela or to the models as such, is not a hosted service: under USD 1,000,000 of Total Finances it is free.
+
+Total Finances means the highest of your gross revenue over the last twelve months or your last financial year, all the outside funding you have raised (equity, convertible instruments, loans and grants), and your yearly operating budget, counted together with the companies in your group. If your Total Finances reach USD 1,000,000 while you use Vela under the free grant, you have 60 days to get a commercial licence or to stop production use.
+
+To ask for a commercial licence, write to BlueOrbit at the address in section 15. If this summary and the BlueOrbit Vela License differ, the License applies. All rights not given to you in these terms or in the BlueOrbit Vela License are kept by BlueOrbit.
+
+4. What you may not do
+----------------------
+
+You may not:
+
+- use Vela in a way the BlueOrbit Vela License does not allow, for example production use that needs a commercial licence (section 3) without one;
+- remove, hide or change any copyright, licence, trademark or other notice in Vela, including the third-party notices and Project Maya's Attribution Notice;
+- use the names BlueOrbit or BlueOrbit Vela, or their logos, for a changed version of Vela, or in a way that suggests BlueOrbit made, endorses or supports something it did not.
+
+If you give a copy of Vela to someone else, as the BlueOrbit Vela License allows, give it with these terms and THIRD_PARTY_NOTICES.txt, and do not add NVIDIA's or Microsoft's runtime files (section 5): Vela downloads them on each PC that needs them.
+
+You also may not use Vela to break the law, to break the licence of a model or of a third-party component, or to harm other people.
+
+5. Third-party software
+-----------------------
+
+Vela includes, and works with, software made by others: for example the upstream code of the engines that run the models (Strata and StrataPool, Project Maya, ggml and llama.cpp), Rust libraries, fonts and icons. Each of these components stays under its own licence. Their copyright notices and licences are listed in THIRD_PARTY_NOTICES.txt in Vela's install folder, which Settings > About in the dashboard also links to.
+
+Nothing in these terms limits any right that a third-party licence gives you for its component. Where such a licence gives you more rights for its component than these terms do (many of them are open-source licences such as MIT, BSD or Apache 2.0), that licence applies to that component. The BlueOrbit Vela License and the limits in sections 3 and 4 apply only to BlueOrbit's own code and changes, and to Vela as a whole as BlueOrbit distributes it.
+
+NVIDIA's CUDA runtime libraries and Microsoft's Visual C++ runtime files, which Vela installs only where a model needs them, are licensed by NVIDIA and Microsoft under their own terms: use them only with Vela, and do not copy, change, reverse-engineer or distribute them. Neither company sponsors or endorses Vela. Project Maya's engines are used under the Project Maya Attribution licence: Mistral 5 Nano engine by Peasant Smith / Project Maya - https://github.com/mw00/project-maya. If you give Vela to others, or make it available to others over a network, Project Maya's licence requires you to show that notice prominently too (LICENSE-Maya-Attribution-1.0.txt in the engine's folder says where).
+
+6. AI models and their licences
+-------------------------------
+
+Vela does not include any AI model. The models it can download or run are made and published by others (for example DeepSeek, Qwen and GLM). They belong to their authors and stay under their own licences, and many of those licences have rules of their own: some limit commercial use, some require you to name the model, and some list uses that are not allowed.
+
+Before Vela downloads a model, it shows you the model's licence, links to the licence and to the model's page, and any notice about the model. The download starts only when you press "Accept the licence and download". Vela then keeps a record of that acceptance (the file licence-accepted.json in the model's folder). By accepting, you agree to that model's licence with the model's publisher, not with BlueOrbit, and you must follow it. The same applies to model files you already have and let Vela use from their own folder.
+
+The BlueOrbit Vela License covers Vela's own code only. It gives you no right in any model: each model's own licence still applies to you, whatever your size and whether or not you hold a commercial licence from BlueOrbit. Some models' licences forbid or limit commercial use, or need a separate licence from the model's maker for a hosted service, so read the licence of each model before you use it, or its output, for work or in a service.
+
+BlueOrbit gives you no rights in any model, and makes no promise about any model: its accuracy, safety, quality, or whether its use is lawful where you are.
+
+Some models in Vela's list are "abliterated": their makers removed or weakened the safety filters of the original model, so these models may produce harmful, offensive, dangerous or false content. BlueOrbit did not make, change or host these models. Vela only lists them and downloads them from Hugging Face, where their makers publish them. Vela shows a warning that says this before you download such a model and on the screen where you start it. If you download or use one, you are responsible for how you use it and for what you do with its output, BlueOrbit is not responsible for its use, and you may use it only where that is legal. The same applies to any other model whose notice says its makers changed how it refuses requests.
+
+7. AI output
+------------
+
+AI models produce text by prediction. What they write (the "output") can be wrong, incomplete, out of date, biased, offensive, unsafe, or a copy of someone else's work, and it can sound confident when it is wrong. Output is not professional advice of any kind.
+
+- Check output before you rely on it, especially for health, legal, financial or safety matters, for any important decision, and for computer code before you run it.
+- You are responsible for what you ask the models, for how you use their output (including what you publish or share), and for following the law and the model's licence when you do.
+- If you connect another app or an AI agent to Vela that acts on the models' output (for example one that runs commands, edits files or sends messages), you are responsible for what it does.
+- BlueOrbit does not see your prompts or the output (see the Privacy Notice), and claims no rights in the output.
+
+Vela is meant for adults. If you are under 18, use Vela only with the permission and supervision of a parent or guardian. Models can produce content that is not suitable for children.
+
+8. Your computers and networks
+------------------------------
+
+Running large AI models puts heavy, sustained load on your graphics card, processor, memory and drives. It uses a lot of electricity and can make a laptop hot. Depending on your choices in Setup and in the app, Vela can also:
+
+- lock the graphics card's clock speed while some models run (installs for all users);
+- keep a paired PC awake while the main PC needs it;
+- add a Windows Firewall rule that lets your two PCs reach each other over the cable;
+- download very large model files (often tens or hundreds of gigabytes; Vela shows the size first), which uses your internet data and disk space.
+
+Use Vela only on computers you are allowed to install software on, that are in good working order and well cooled, and on networks you trust. Keep backups of data that matters to you. Section 4 of the Privacy Notice says what Vela sends over your local network and cable.
+
+9. No warranty
+--------------
+
+Vela is provided free of charge, "as is" and "as available", without warranty of any kind, express or implied, including any warranty of merchantability, satisfactory quality, fitness for a particular purpose or non-infringement, as far as the law allows. BlueOrbit does not promise that Vela will work without interruptions or errors, run any particular model, reach any particular speed, or suit your purpose. You use it at your own risk.
+
+If you are a consumer, the law of the country where you live may give you rights that an agreement cannot exclude or limit. These terms do not take those rights away.
+
+10. Liability
+-------------
+
+As far as the law allows, BlueOrbit is not liable for any loss or damage that comes from Vela or from using it, whether direct or indirect: for example lost data, lost profit or business, loss or damage caused by a model or its output, by third-party software or services, or by using Vela against these terms.
+
+Nothing in these terms limits or excludes any liability that the law does not allow to be limited or excluded, such as liability for death or personal injury caused by negligence, for fraud or fraudulent misrepresentation, or for gross negligence or wilful misconduct. If the law makes BlueOrbit responsible for damage that Vela causes to your device or to other digital content you own (for example because BlueOrbit did not use reasonable care and skill), that responsibility is not excluded either.
+
+11. Updates and support
+-----------------------
+
+Vela never installs an update by itself. Vela asks GitHub once a day whether a newer release of Vela, signed by BlueOrbit, is available. This check sends no personal data beyond what any web request carries: Vela's name and version, and your IP address, which GitHub sees. Section 4.5 of the Privacy Notice says exactly what it sends. You can turn the check off in Settings > Updates ("Check for updates"). When a newer release is available, Vela tells you, and it installs that release only when you choose "Update now", after checking BlueOrbit's signature. You can also install a new version yourself, with Setup, blueorbit update or blueorbit install.
+
+A new version may come with new terms: Setup shows them, and you accept them by installing that version. If you do not accept them, do not install it; the version you have stays under the terms it came with.
+
+Unless the law requires otherwise, BlueOrbit does not have to provide updates, fixes or support, and may stop developing or offering Vela at any time.
+
+12. Privacy
+-----------
+
+Vela sends nothing about you or your use of it to BlueOrbit. The Privacy Notice (PRIVACY.txt in Vela's install folder, also linked from Settings > About) explains what Vela processes, what leaves your PC and why, and how to delete it.
+
+13. Ending these terms
+----------------------
+
+You can stop using Vela at any time: uninstall it (Windows Settings > Apps), and choose whether to delete its data folder too.
+
+Your licence ends automatically if you use Vela against the BlueOrbit Vela License or section 4, or seriously break any other part of these terms. You must then stop using Vela and delete every copy you have. BlueOrbit cannot contact you through Vela, so it may not be able to tell you first.
+
+Sections 5, 6, 7, 9, 10 and 14 continue to apply after these terms end.
+
+14. General
+-----------
+
+- These terms (with the BlueOrbit Vela License that follows section 14) and the Privacy Notice are the whole agreement between you and BlueOrbit about Vela. A commercial licence or other written permission from BlueOrbit adds to them.
+- If part of these terms is found invalid or unenforceable, the rest stays in force.
+- If BlueOrbit does not enforce a right straight away, it can still enforce it later.
+- You may not transfer your licence to someone else. BlueOrbit may transfer its rights and obligations under these terms to another person or organisation; if you are a consumer, this will not reduce your rights.
+- A new version of these terms comes with a new Vela release; the version and date at the top say which version you have. Version 1.2 changes Vela's licence (sections 3, 4, 5, 13 and 14, and the BlueOrbit Vela License that follows section 14): Vela is now free for commercial use under USD 1,000,000 of Total Finances, and may be shared as that License allows; section 6 says that each model's own licence still applies. Version 1.1 updated section 5 (NVIDIA's and Microsoft's runtime files, Project Maya's attribution) and section 11 (BlueOrbit publishes Vela's releases on GitHub).
+
+The BlueOrbit Vela License
+--------------------------
+
+Business Source License 1.1
+
+License text copyright (c) 2017 MariaDB Corporation Ab, All Rights Reserved. "Business Source License" is a trademark of MariaDB Corporation Ab.
+
+Parameters
+
+Licensor: BlueOrbit
+
+Licensed Work: BlueOrbit Vela, version 0.0.43 and each later version that BlueOrbit publishes under this License. The Licensed Work is (c) 2026 BlueOrbit. It is BlueOrbit's own software in each release, its code and its binaries: the BlueOrbit Vela app (blueorbit.exe, its tray app and its dashboard), its Setup, and BlueOrbit's own engine builds, server packages, configurations and presets, as far as they are BlueOrbit's own work. It does not include the third-party components listed in THIRD_PARTY_NOTICES.txt, which stay under their own licences, or any AI model, model weights or dataset.
+
+Additional Use Grant: You may make production use of the Licensed Work without a commercial licence from the Licensor if you meet conditions 1, 2 and 3 below. "Production use" means using the Licensed Work for real work or to serve real users, as opposed to evaluating, testing, developing against or benchmarking it. Evaluating, testing and benchmarking are non-production use, which this License allows to everyone, at any size.
+
+1. Who qualifies. You are one of these:
+
+- (a) an individual using the Licensed Work for your own personal purposes, and not for an employer, a client or a business;
+- (b) an accredited academic institution, or a non-profit research organisation, using it for teaching or for research whose results it does not sell;
+- (c) an individual (a sole trader or freelancer included) or a legal entity whose Total Finances are under USD 1,000,000 (one million US dollars), or the same amount in another currency.
+
+"Total Finances" means the highest of: (i) gross revenue over the last twelve months or the last completed financial year; (ii) all outside funding raised to date, including equity, convertible instruments, loans and grants; and (iii) the yearly operating budget; each counted together for you and your Affiliates. An "Affiliate" is any entity that controls you, that you control, or that is under common control with you, where control means holding more than 50% of the ownership or voting rights.
+
+2. What is not included, whoever you are:
+
+- (a) production use for, or on behalf of, a third party whose Total Finances are USD 1,000,000 or more (for example as its contractor, consultant or integrator, or by running the Licensed Work for it as a managed or white-label deployment), unless that third party holds a commercial licence from the Licensor;
+- (b) offering the Licensed Work to third parties as a hosted service: a hosted or managed inference API, a model-hosting or managed-compute service, or any service whose main value to its users is access to the Licensed Work or to the models it runs. Using the Licensed Work inside your own product or service, where its users get your product's features and not access to the Licensed Work's API or to the models as such, is not a hosted service and is allowed under condition 1(c).
+
+3. Growing past the limit. If your Total Finances reach USD 1,000,000 or more while you rely on condition 1(c), you may go on for 60 days from that day; by then you must hold a commercial licence from the Licensor or stop production use.
+
+This grant gives no rights in any AI model, model weights or dataset, or in any third-party component; each stays under its own licence. As far as the law allows, the Licensor is not liable to you for any loss or damage that comes from your use of the Licensed Work under this grant.
+
+Change Date: Four years after BlueOrbit first publishes each version of the Licensed Work under this License. Each version has its own Change Date.
+
+Change License: Apache License, Version 2.0
+
+For information about alternative licensing arrangements for the Licensed Work, such as a commercial licence, see ENTERPRISE.md in BlueOrbit Vela's releases repository (https://github.com/blue0orbit/vela), or write to BlueOrbit at the contact address in section 15 of the BlueOrbit Vela Terms of Use.
+
+Terms
+
+The Licensor hereby grants you the right to copy, modify, create derivative works, redistribute, and make non-production use of the Licensed Work. The Licensor may make an Additional Use Grant, above, permitting limited production use.
+
+Effective on the Change Date, or the fourth anniversary of the first publicly available distribution of a specific version of the Licensed Work under this License, whichever comes first, the Licensor hereby grants you rights under the terms of the Change License, and the rights granted in the paragraph above terminate.
+
+If your use of the Licensed Work does not comply with the requirements currently in effect as described in this License, you must purchase a commercial license from the Licensor, its affiliated entities, or authorized resellers, or you must refrain from using the Licensed Work.
+
+All copies of the original and modified Licensed Work, and derivative works of the Licensed Work, are subject to this License. This License applies separately for each version of the Licensed Work and the Change Date may vary for each version of the Licensed Work released by Licensor.
+
+You must conspicuously display this License on each original or modified copy of the Licensed Work. If you receive the Licensed Work in original or modified form from a third party, the terms and conditions set forth in this License apply to your use of that work.
+
+Any use of the Licensed Work in violation of this License will automatically terminate your rights under this License for the current and all other versions of the Licensed Work.
+
+This License does not grant you any right in any trademark or logo of Licensor or its affiliates (provided that you may use a trademark or logo of Licensor as expressly required by this License).
+
+TO THE EXTENT PERMITTED BY APPLICABLE LAW, THE LICENSED WORK IS PROVIDED ON AN "AS IS" BASIS. LICENSOR HEREBY DISCLAIMS ALL WARRANTIES AND CONDITIONS, EXPRESS OR IMPLIED, INCLUDING (WITHOUT LIMITATION) WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, AND TITLE.
+
+MariaDB hereby grants you permission to use this License's text to license your works, and to refer to it using the trademark "Business Source License", as long as you comply with the Covenants of Licensor below.
+
+Covenants of Licensor
+
+In consideration of the right to use this License's text and the "Business Source License" name and trademark, Licensor covenants to MariaDB, and to all other recipients of the licensed work to be provided by Licensor:
+
+1. To specify as the Change License the GPL Version 2.0 or any later version, or a license that is compatible with GPL Version 2.0 or a later version, where "compatible" means that software provided under the Change License can be included in a program with software provided under GPL Version 2.0 or a later version. Licensor may specify additional Change Licenses without limitation.
+
+2. To either: (a) specify an additional grant of rights to use that does not impose any additional restriction on the right granted in this License, as the Additional Use Grant; or (b) insert the text "None".
+
+3. To specify a Change Date.
+
+4. Not to modify this License in any other way.
+
+Notice
+
+The Business Source License (this document, or the "License") is not an Open Source license. However, the Licensed Work will eventually be made available under an Open Source License, as stated in this License.
+
+15. Contact
+-----------
+
+BlueOrbit, blue0orbit@gmail.com
